@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紐西蘭南島 · 兩條半圈｜行程比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ice:#E7EDF0;
+    --surface:#FFFFFF;
+    --ink:#12202B;
+    --muted:#5E6E7A;
+    --faint:#8A99A4;
+    --rule:#CFDAE1;
+    --ets:#1C3E63;
+    --ets-soft:#E4EAF1;
+    --bwt:#217F8B;
+    --bwt-soft:#DCEDEF;
+    --gold:#A8781F;
+
+    --serif:"Noto Serif TC",'Songti TC','PMingLiU',serif;
+    --sans:"Noto Sans TC",'PingFang TC','Microsoft JhengHei',sans-serif;
+    --mono:"IBM Plex Mono",'SFMono-Regular',Menlo,monospace;
+
+    --pad:clamp(20px,5vw,64px);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ice);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.75;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad) 96px}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--faint);
+    margin:0 0 14px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(22px,3.2vw,30px);
+    letter-spacing:.02em;
+    line-height:1.4;
+    margin:0 0 6px;
+  }
+  .lede{color:var(--muted);font-size:15px;margin:0 0 28px;max-width:62ch}
+  section{padding-top:clamp(56px,8vw,88px)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- hero ---------- */
+  header{padding:clamp(48px,8vw,88px) 0 0}
+  .stamp{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.16em;
+    padding:5px 12px;border-radius:2px;
+    margin-bottom:22px;
+  }
+  .stamp b{font-weight:600}
+  h1{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(34px,7vw,64px);
+    line-height:1.18;
+    letter-spacing:.01em;
+    margin:0 0 20px;
+  }
+  h1 .thin{font-weight:500;color:var(--muted);display:block;font-size:.46em;letter-spacing:.06em;margin-bottom:12px}
+  .verdict{
+    font-size:clamp(15px,1.9vw,17px);
+    max-width:60ch;color:var(--muted);margin:0;
+  }
+  .verdict strong{color:var(--ink);font-weight:500}
+
+  /* ---------- map ---------- */
+  .map-shell{
+    margin-top:clamp(40px,6vw,64px);
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:clamp(18px,3vw,34px);
+    display:grid;
+    grid-template-columns:minmax(260px,1fr) minmax(220px,300px);
+    gap:clamp(20px,4vw,44px);
+    align-items:center;
+  }
+  .map-shell svg{width:100%;height:auto;display:block}
+  .island{fill:#F3F7F8;stroke:var(--rule);stroke-width:1.2;stroke-linejoin:round}
+  .route{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  .route-ets{stroke:var(--ets)}
+  .route-bwt{stroke:var(--bwt);stroke-dasharray:9 7}
+  .spur{stroke-width:2.2;stroke-dasharray:3 5}
+  .node{stroke:var(--surface);stroke-width:1.6}
+  .lbl{font-family:var(--sans);font-size:12px;font-weight:500;fill:var(--ink)}
+  .lbl-e{fill:var(--ets)}
+  .lbl-b{fill:var(--bwt)}
+  .lbl-off{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--faint)}
+
+  .key h3{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 4px}
+  .key p{font-size:13.5px;color:var(--muted);margin:0 0 20px;line-height:1.7}
+  .key .swatch{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:9px}
+  .sw-e{background:var(--ets)}
+  .sw-b{background:linear-gradient(90deg,var(--bwt) 55%,transparent 55%),linear-gradient(90deg,var(--bwt) 100%,transparent);background-size:9px 3px;background-color:transparent}
+  .key .shared{border-top:1px solid var(--rule);padding-top:16px;font-size:12.5px;color:var(--faint);line-height:1.7}
+
+  @media(max-width:760px){
+    .map-shell{grid-template-columns:1fr}
+  }
+
+  /* ---------- headline cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,20px)}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-top:3px solid;
+    border-radius:3px;
+    padding:clamp(18px,2.6vw,28px);
+  }
+  .card.e{border-top-color:var(--ets)}
+  .card.b{border-top-color:var(--bwt)}
+  .card .op{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint);margin:0 0 6px}
+  .card h3{font-family:var(--serif);font-size:clamp(17px,2.4vw,21px);font-weight:700;margin:0 0 3px;line-height:1.35}
+  .card .sub{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+  .price{
+    font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;
+    font-size:clamp(26px,4.6vw,38px);line-height:1;letter-spacing:-.02em;margin:0;
+  }
+  .card.e .price{color:var(--ets)}
+  .card.b .price{color:var(--bwt)}
+  .price .cur{font-size:.42em;font-weight:500;color:var(--faint);margin-right:6px;letter-spacing:.06em}
+  .price-note{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.6}
+  .mini{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .mini li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #EDF2F4;font-size:13px}
+  .mini li:last-child{border-bottom:none}
+  .mini span{color:var(--muted)}
+  .mini b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- spec rows ---------- */
+  .spec{background:var(--surface);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .spec-head{
+    display:grid;grid-template-columns:1fr 1fr;
+    position:sticky;top:0;z-index:5;
+    background:var(--surface);border-bottom:1px solid var(--rule);
+  }
+  .spec-head div{
+    padding:13px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  }
+  .spec-head .he{color:var(--ets);border-bottom:2px solid var(--ets)}
+  .spec-head .hb{color:var(--bwt);border-bottom:2px solid var(--bwt)}
+  .row{border-bottom:1px solid #EDF2F4}
+  .row:last-child{border-bottom:none}
+  .row .k{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint);
+    padding:16px 16px 0;
+  }
+  .row .vals{display:grid;grid-template-columns:1fr 1fr}
+  .row .vals > div{padding:5px 16px 16px;font-size:13.5px;line-height:1.65}
+  .row .vals > div:first-child{border-right:1px solid #EDF2F4}
+  .row.hl{background:#FAFCFC}
+  .row .win{font-weight:500}
+  .row .win.e{color:var(--ets)}
+  .row .win.b{color:var(--bwt)}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:1.5px;
+  }
+  .tag.e{background:var(--ets-soft);color:var(--ets)}
+  .tag.b{background:var(--bwt-soft);color:var(--bwt)}
+
+  /* ---------- exclusive lists ---------- */
+  .excl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,20px)}
+  .excl > div{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:clamp(18px,2.6vw,26px)}
+  .excl h3{font-family:var(--serif);font-size:16px;font-weight:700;margin:0 0 4px}
+  .excl .cap{font-size:12px;color:var(--faint);margin:0 0 16px;font-family:var(--mono);letter-spacing:.08em}
+  .excl ul{margin:0;padding:0;list-style:none}
+  .excl li{padding:9px 0 9px 20px;position:relative;font-size:13.5px;border-bottom:1px solid #EDF2F4;line-height:1.6}
+  .excl li:last-child{border-bottom:none}
+  .excl li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:2px;border-radius:1px}
+  .excl .e li::before{background:var(--ets)}
+  .excl .b li::before{background:var(--bwt)}
+  .excl li em{font-style:normal;color:var(--faint);font-size:12px;display:block}
+  @media(max-width:620px){.excl{grid-template-columns:1fr}}
+
+  /* ---------- gap breakdown ---------- */
+  .gap{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:clamp(18px,3vw,32px)}
+  .bar-row{display:grid;grid-template-columns:minmax(120px,1.4fr) 3fr minmax(74px,auto);gap:12px;align-items:center;padding:8px 0;font-size:13.5px}
+  .bar-track{background:#EDF2F4;height:9px;border-radius:5px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:5px;background:var(--ets);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.3,1) both}
+  .bar-row.b .bar-fill{background:var(--bwt)}
+  .bar-row .amt{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .gap-total{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);
+    display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;
+  }
+  .gap-total .t{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--faint)}
+  .gap-total .v{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  @media(max-width:620px){
+    .bar-row{grid-template-columns:1fr auto;gap:4px 10px}
+    .bar-track{grid-column:1/-1}
+  }
+
+  /* ---------- flight timeline ---------- */
+  .flights{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,20px)}
+  .fl{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:clamp(18px,2.6vw,26px)}
+  .fl h3{font-family:var(--serif);font-size:16px;font-weight:700;margin:0 0 16px}
+  .leg{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #EDF2F4;font-size:13px}
+  .leg:last-of-type{border-bottom:none}
+  .leg .code{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em;padding-top:2px}
+  .leg .path{line-height:1.6}
+  .leg .time{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;display:block}
+  .fl .verd{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.7}
+  @media(max-width:620px){.flights{grid-template-columns:1fr}}
+
+  /* ---------- callout / conclusion ---------- */
+  .callout{
+    background:var(--ets);color:#EAF0F6;border-radius:3px;
+    padding:clamp(24px,4vw,42px);
+  }
+  .callout h2{color:#fff;margin-bottom:16px}
+  .callout p{font-size:14.5px;line-height:1.85;color:#C3D2E2;margin:0 0 14px;max-width:64ch}
+  .callout p:last-child{margin-bottom:0}
+  .callout strong{color:#fff;font-weight:500}
+  .callout .rev{
+    margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);
+  }
+  .callout .rev h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#8FA9C4;margin:0 0 10px;font-weight:400}
+
+  /* ---------- checklist ---------- */
+  .todo{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:clamp(18px,3vw,30px)}
+  .todo label{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #EDF2F4;cursor:pointer;font-size:13.5px;line-height:1.65}
+  .todo label:last-child{border-bottom:none}
+  .todo input{
+    appearance:none;-webkit-appearance:none;
+    width:16px;height:16px;flex:0 0 16px;margin-top:4px;
+    border:1.5px solid var(--rule);border-radius:2px;background:#fff;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .todo input:checked{background:var(--ets);border-color:var(--ets)}
+  .todo input:checked + span{color:var(--faint);text-decoration:line-through}
+  .todo input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .todo span em{font-style:normal;color:var(--faint);font-size:12.5px;display:block;margin-top:2px}
+
+  footer{
+    margin-top:clamp(56px,8vw,80px);padding-top:24px;border-top:1px solid var(--rule);
+    font-size:12px;color:var(--faint);line-height:1.8;
+  }
+  footer b{font-weight:500;color:var(--muted)}
+
+  a{color:var(--ets)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* draw-in for routes */
+  .route{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 1.7s cubic-bezier(.4,.05,.2,1) forwards}
+  .route-bwt{animation-delay:.35s}
+  .route.spur{stroke-dasharray:1600;animation-duration:.7s;animation-delay:1.5s}
+  .route-bwt.spur{animation-delay:1.8s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .node,.lbl,.lbl-off{opacity:0;animation:fade .6s ease forwards;animation-delay:1.3s}
+  @keyframes fade{to{opacity:1}}
+
+  @media(prefers-reduced-motion:reduce){
+    .route,.route.spur{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+    .route-bwt{stroke-dasharray:9 7}
+    .node,.lbl,.lbl-off{opacity:1;animation:none}
+    .bar-fill{animation:none}
+  }
+
+  @media print{
+    body{background:#fff}
+    .callout{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+    .callout h2,.callout strong{color:var(--ink)}
+    .callout p{color:var(--muted)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">行程評估 · 決策紀錄</p>
+    <div class="stamp">已選定 &nbsp;<b>ETS 尊榮</b></div>
+    <h1><span class="thin">紐西蘭南島</span>兩條半圈，<br>只有一條有米佛峽灣</h1>
+    <p class="verdict">兩份行程走的是同一座島的相反半圈，重疊度比想像中低——與其說是比價，不如說是在選<strong>「東南半圈：峽灣與螢火蟲」</strong>還是<strong>「西北半圈：高山火車與冰河」</strong>。價差 NT$30,900，換的是米佛峽灣、螢火蟲洞、庫克山住一晚，以及四月底的箭鎮秋色。</p>
+  </header>
+
+  <!-- ============ SIGNATURE: ROUTE MAP ============ -->
+  <div class="map-shell">
+    <svg viewBox="0 0 400 560" role="img" aria-label="紐西蘭南島路線示意圖，尊榮走東南半圈，百威走西北半圈，兩條路線在基督城與皇后鎮交會。">
+      <path class="island" d="M281,16 L349,115 L323,172 L283,258 L301,274 L274,292 L221,336 L210,394 L200,459 L160,504 L101,516 L67,479 L29,459 L21,418 L38,369 L84,304 L126,271 L176,205 L210,156 L235,119 L252,49 Z"/>
+
+      <!-- ETS: south-east loop -->
+      <path class="route route-ets" d="M278,265 L188,303 L172,281 L134,389 L112,388 L72,419 L189,456 L208,393 Z"/>
+      <path class="route route-ets spur" d="M72,419 L81,358"/>
+
+      <!-- BWT: north-west loop -->
+      <path class="route route-bwt" d="M278,265 L219,176 L208,198 L176,253 L132,361 L134,389 L112,388 L172,325 L188,303 Z"/>
+      <path class="route route-bwt spur" d="M172,325 L172,281"/>
+
+      <!-- shared nodes -->
+      <circle class="node" cx="278" cy="265" r="5.5" fill="#12202B"/>
+      <circle class="node" cx="112" cy="388" r="5.5" fill="#12202B"/>
+      <circle class="node" cx="188" cy="303" r="4.5" fill="#12202B"/>
+      <circle class="node" cx="172" cy="281" r="4.5" fill="#12202B"/>
+
+      <!-- ETS only -->
+      <circle class="node" cx="81" cy="358" r="4.5" fill="#1C3E63"/>
+      <circle class="node" cx="72" cy="419" r="4.5" fill="#1C3E63"/>
+      <circle class="node" cx="189" cy="456" r="4.5" fill="#1C3E63"/>
+      <circle class="node" cx="208" cy="393" r="4" fill="#1C3E63"/>
+
+      <!-- BWT only -->
+      <circle class="node" cx="219" cy="176" r="4.5" fill="#217F8B"/>
+      <circle class="node" cx="176" cy="253" r="4.5" fill="#217F8B"/>
+      <circle class="node" cx="132" cy="361" r="4.5" fill="#217F8B"/>
+      <circle class="node" cx="172" cy="325" r="4" fill="#217F8B"/>
+
+      <!-- labels -->
+      <text class="lbl" x="290" y="262">基督城</text>
+      <text class="lbl" x="90" y="378">皇后鎮</text>
+      <text class="lbl" x="196" y="316">蒂卡波</text>
+      <text class="lbl" x="120" y="278">庫克山</text>
+
+      <text class="lbl lbl-e" x="8" y="352">米佛峽灣</text>
+      <text class="lbl lbl-e" x="14" y="435">第阿納</text>
+      <text class="lbl lbl-e" x="200" y="470">但尼丁</text>
+      <text class="lbl lbl-e" x="218" y="392">奧瑪魯</text>
+
+      <text class="lbl lbl-b" x="231" y="172">格雷茅斯</text>
+      <text class="lbl lbl-b" x="188" y="250">法蘭茲冰河</text>
+      <text class="lbl lbl-b" x="72" y="358">瓦納卡</text>
+      <text class="lbl lbl-b" x="184" y="332">特威澤</text>
+
+      <text class="lbl-off" x="272" y="34">↑ 奧克蘭（北島）</text>
+      <text class="lbl-off" x="272" y="48">尊榮的國際進出點</text>
+    </svg>
+
+    <div class="key">
+      <h3><span class="swatch sw-e"></span>尊榮 · 東南半圈</h3>
+      <p>基督城 → 庫克山 → 皇后鎮 → 米佛峽灣 → 但尼丁 → 東海岸北返。抓的是峽灣、螢火蟲與奧塔哥。</p>
+      <h3><span class="swatch sw-b"></span>百威 · 西北半圈</h3>
+      <p>基督城 →(高山火車) 西海岸冰河 → 瓦納卡 → 皇后鎮 → 庫克山 → 蒂卡波。抓的是鐵道、冰河與湖區。</p>
+      <div class="shared">兩條路線只在<b>基督城、皇后鎮、庫克山、蒂卡波</b>四點交會。其餘完全不重疊——這是整份比較的起點。</div>
+    </div>
+  </div>
+
+  <!-- ============ HEADLINE NUMBERS ============ -->
+  <section>
+    <p class="eyebrow">01 — 實付總額</p>
+    <h2>兩邊都是全包價，可以直接比</h2>
+    <p class="lede">尊榮已含全程小費與 NZeTA 代辦，百威已含小費、NZeTA 與 IVL。檯面下沒有隱藏的必付項目，這是這次比價最乾淨的地方。</p>
+
+    <div class="cards">
+      <div class="card e">
+        <p class="op">ETS 尊榮假期</p>
+        <h3>南島 10+1 天</h3>
+        <p class="sub">華航 · 2027/4/22（晚）– 5/1</p>
+        <p class="price"><span class="cur">NT$</span>156,500</p>
+        <p class="price-note">含全程小費、NZeTA 代辦 2,800、SIM 卡、轉換插頭、行李束帶</p>
+        <ul class="mini">
+          <li><span>總天數</span><b>11 天</b></li>
+          <li><span>飯店住宿</span><b>8 晚</b></li>
+          <li><span>有效遊玩日</span><b>約 7.0 天</b></li>
+          <li><span>每有效日</span><b>約 22,400</b></li>
+          <li><span>需請假</span><b>6 天</b></li>
+        </ul>
+      </div>
+      <div class="card b">
+        <p class="op">BWT 百威旅遊</p>
+        <h3>純淨精華 9+1 日</h3>
+        <p class="sub">國泰 · 2027/2/26 – 3/7</p>
+        <p class="price"><span class="cur">NT$</span>125,600</p>
+        <p class="price-note">含小費、NZeTA 與 IVL、每日礦泉水、轉接插頭、行李束帶。備案 2/20 出發為 128,000</p>
+        <ul class="mini">
+          <li><span>總天數</span><b>10 天</b></li>
+          <li><span>飯店住宿</span><b>7 晚</b></li>
+          <li><span>有效遊玩日</span><b>約 6.8 天</b></li>
+          <li><span>每有效日</span><b>約 18,500</b></li>
+          <li><span>需請假</span><b>4.5 天</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPEC TABLE ============ -->
+  <section>
+    <p class="eyebrow">02 — 逐項對照</p>
+    <h2>把兩份 DM 攤平之後</h2>
+    <p class="lede">標色的那一格代表該項目明顯較優。多數項目沒有絕對高下，只是取捨方向不同。</p>
+
+    <div class="spec">
+      <div class="spec-head">
+        <div class="he">ETS 尊榮</div>
+        <div class="hb">BWT 百威</div>
+      </div>
+
+      <div class="row">
+        <div class="k">航空 / 進出</div>
+        <div class="vals">
+          <div>中華航空，奧克蘭進出<br><span style="color:var(--muted);font-size:12.5px">境內另有 2 段國內線接駁</span></div>
+          <div class="win b">國泰航空，基督城雙向進出<br><span style="color:var(--muted);font-size:12.5px">境內 0 段飛機</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">轉機</div>
+        <div class="vals">
+          <div>中停澳洲（不換機）<br><span style="color:var(--muted);font-size:12.5px">但需在奧克蘭轉國內線、行李重掛</span></div>
+          <div>香港轉機 2 次<br><span style="color:var(--muted);font-size:12.5px">去 2.5 小時、回 2 小時，行李直掛</span></div>
+        </div>
+      </div>
+
+      <div class="row hl">
+        <div class="k">庫克山住宿</div>
+        <div class="vals">
+          <div class="win e">保證入住隱士飯店本館・面山房型<span class="tag e">不含「或同級」</span></div>
+          <div>住特威澤 / 奧瑪拉瑪<br><span style="color:var(--muted);font-size:12.5px">僅在隱士用一頓景觀午餐</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">皇后鎮</div>
+        <div class="vals">
+          <div>連泊 2 晚</div>
+          <div>連泊 2 晚</div>
+        </div>
+      </div>
+
+      <div class="row hl">
+        <div class="k">南島頭號景點</div>
+        <div class="vals">
+          <div class="win e">米佛峽灣遊船 + 第阿納螢火蟲洞</div>
+          <div>無米佛峽灣<br><span style="color:var(--muted);font-size:12.5px">改以高山火車與西海岸冰河為主軸</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">餐食</div>
+        <div class="vals">
+          <div class="win e">全程幾乎無自理<br><span style="color:var(--muted);font-size:12.5px">峽灣龍蝦或紅燒鮑魚、但尼丁得獎西餐、Riverstone Kitchen</span></div>
+          <div>Day5 晚餐、Day9 午餐自理<br><span style="color:var(--muted);font-size:12.5px">纜車 buffet、隱士 buffet、Curator's House</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">團體人數</div>
+        <div class="vals">
+          <div>DM 未載明<span class="tag e">待確認</span><br><span style="color:var(--muted);font-size:12.5px">官網同系列標示最多 38 人</span></div>
+          <div class="win b">16 席（備案 20 席）</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">單人房差</div>
+        <div class="vals">
+          <div>未載明<span class="tag e">待確認</span></div>
+          <div>NT$27,500</div>
+        </div>
+      </div>
+
+      <div class="row hl">
+        <div class="k">季節</div>
+        <div class="vals">
+          <div class="win e">四月底深秋<br><span style="color:var(--muted);font-size:12.5px">箭鎮黃葉高峰；白天約 10.5 小時，夜間 0–5°C</span></div>
+          <div>二月底晚夏<br><span style="color:var(--muted);font-size:12.5px">白天約 14 小時、好健行；無秋色、過了魯冰花季</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">已知風險</div>
+        <div class="vals">
+          <div>冰河船季末（營運至五月），天候取消機率較高；4/25 ANZAC Day 補假至 4/26</div>
+          <div>轉機 2 小時為當日末班銜接；二月底旺季人潮較多</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXCLUSIVES ============ -->
+  <section>
+    <p class="eyebrow">03 — 不重疊的部分</p>
+    <h2>各自獨有，且都不容易自己補</h2>
+    <p class="lede">共同項目是皇后鎮天際纜車與景觀自助餐、庫克山健行、蒂卡波湖與好牧羊人教堂、基督城植物園與紙教堂、克倫威爾水果鎮。以下是分岔的地方。</p>
+
+    <div class="excl">
+      <div class="e">
+        <h3>只有尊榮有</h3>
+        <p class="cap">ETS ONLY</p>
+        <ul>
+          <li>米佛峽灣遊船<em>世界自然遺產，南島辨識度最高的一站</em></li>
+          <li>第阿納螢火蟲洞</li>
+          <li>塔斯曼冰河船 Glacier Explorers</li>
+          <li>但尼丁：皇家信天翁保護區、鮑德溫街</li>
+          <li>摩洛奇龍珠石、大象岩</li>
+          <li>Gibbston Valley 酒莊洞穴品酒</li>
+          <li>亞芳河撐篙船</li>
+          <li>奧克蘭市區一晚<em>配合航點而生，非景點需求</em></li>
+        </ul>
+      </div>
+      <div class="b">
+        <h3>只有百威有</h3>
+        <p class="cap">BWT ONLY</p>
+        <ul>
+          <li>TranzAlpine 高山觀景火車</li>
+          <li>西海岸法蘭茲約瑟夫與福克斯冰河</li>
+          <li>西岸樹頂步道（離地 47 米）</li>
+          <li>霍基蒂卡綠石小鎮</li>
+          <li>瓦納卡湖</li>
+          <li>TSS Earnslaw 古董蒸汽船 + 高原牧場剪羊毛秀</li>
+          <li>箭鎮、卡瓦勞大橋</li>
+          <li>基督城 Riverside Market</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAP BREAKDOWN ============ -->
+  <section>
+    <p class="eyebrow">04 — 價差拆解</p>
+    <h2>NT$30,900 買到什麼</h2>
+    <p class="lede">以下為依當地散客牌價推估的量級，非旅行社實際成本，僅用來判斷價差是否有內容物對應。</p>
+
+    <div class="gap">
+      <div class="bar-row"><span>塔斯曼冰河船</span><div class="bar-track"><div class="bar-fill" style="width:37%;animation-delay:.05s"></div></div><span class="amt">3,700</span></div>
+      <div class="bar-row"><span>米佛峽灣遊船含餐</span><div class="bar-track"><div class="bar-fill" style="width:30%;animation-delay:.1s"></div></div><span class="amt">3,000</span></div>
+      <div class="bar-row"><span>隱士本館面山房價差</span><div class="bar-track"><div class="bar-fill" style="width:30%;animation-delay:.15s"></div></div><span class="amt">3,000</span></div>
+      <div class="bar-row"><span>第阿納螢火蟲洞</span><div class="bar-track"><div class="bar-fill" style="width:23%;animation-delay:.2s"></div></div><span class="amt">2,300</span></div>
+      <div class="bar-row"><span>信天翁保護區</span><div class="bar-track"><div class="bar-fill" style="width:13%;animation-delay:.25s"></div></div><span class="amt">1,300</span></div>
+      <div class="bar-row"><span>酒莊品酒</span><div class="bar-track"><div class="bar-fill" style="width:10%;animation-delay:.3s"></div></div><span class="amt">1,000</span></div>
+      <div class="bar-row"><span>亞芳河撐篙船</span><div class="bar-track"><div class="bar-fill" style="width:8%;animation-delay:.35s"></div></div><span class="amt">800</span></div>
+      <div class="bar-row"><span>多一晚住宿與一天車資領隊</span><div class="bar-track"><div class="bar-fill" style="width:90%;animation-delay:.4s"></div></div><span class="amt">8–10k</span></div>
+      <div class="bar-row"><span>餐標差距</span><div class="bar-track"><div class="bar-fill" style="width:45%;animation-delay:.45s"></div></div><span class="amt">3–5k</span></div>
+      <div class="bar-row b"><span>減：百威獨有項目</span><div class="bar-track"><div class="bar-fill" style="width:72%;animation-delay:.5s"></div></div><span class="amt">−7–8k</span></div>
+
+      <div class="gap-total">
+        <div><span class="t">推估內容物淨值</span> <span class="v">約 19,000 – 22,000</span></div>
+        <div><span class="t">實際價差</span> <span class="v">30,900</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.8">溢價略高於可拆算的內容物，差額落在品牌、餐標與同業定價區間，不算灌水但也稱不上撿便宜。真正的判斷點不是「值不值」，而是<strong style="color:var(--ink);font-weight:500">米佛峽灣＋螢火蟲洞＋庫克山住一晚，對你值不值 3 萬</strong>。</p>
+    </div>
+  </section>
+
+  <!-- ============ FLIGHTS ============ -->
+  <section>
+    <p class="eyebrow">05 — 航班與轉機</p>
+    <h2>「直飛」的定義要看清楚</h2>
+    <p class="lede">兩團都是 4 段飛機。差別在尊榮把轉機成本移到紐西蘭境內，百威集中在香港。</p>
+
+    <div class="flights">
+      <div class="fl">
+        <h3>ETS 尊榮 · 中華航空</h3>
+        <div class="leg"><span class="code">CI053</span><span class="path">桃園 → 奧克蘭（中停澳洲）<span class="time">23:55 → 19:10+1　約 14 小時</span></span></div>
+        <div class="leg"><span class="code">國內線</span><span class="path">奧克蘭 → 基督城<span class="time">Day 3 上午　行李需重新掛</span></span></div>
+        <div class="leg"><span class="code">國內線</span><span class="path">基督城 → 奧克蘭<span class="time">Day 10 下午</span></span></div>
+        <div class="leg"><span class="code">CI054</span><span class="path">奧克蘭 → 桃園<span class="time">20:50 → 05:40+1　約 14 小時</span></span></div>
+        <p class="verd">中停澳洲不換機，不算真正轉機；但境內兩段國內線各吃掉半天，加上落地當晚天黑，11 天最後兌現出來的遊玩量只比 10 天多約 0.2 天。晚班機出發是實質好處：4/22 可以上完整天班。</p>
+      </div>
+      <div class="fl">
+        <h3>BWT 百威 · 國泰航空</h3>
+        <div class="leg"><span class="code">CX443</span><span class="path">桃園 → 香港<span class="time">15:50 → 18:00</span></span></div>
+        <div class="leg"><span class="code">CX119</span><span class="path">香港 → 基督城<span class="time">20:40 → 12:50+1　轉機 2.5 小時</span></span></div>
+        <div class="leg"><span class="code">CX126</span><span class="path">基督城 → 香港<span class="time">14:20 → 20:55</span></span></div>
+        <div class="leg"><span class="code">CX408</span><span class="path">香港 → 桃園<span class="time">22:55 → 00:35+1　轉機 2 小時</span></span></div>
+        <p class="verd">同一家航空銜接、行李直掛，中午落地基督城當天就能走半天市區。2 小時轉機對香港機場算安全但不寬裕，且回程後段是當日末班——前段延誤沒有備援。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONCLUSION ============ -->
+  <section>
+    <div class="callout">
+      <p class="eyebrow" style="color:#8FA9C4">06 — 結論</p>
+      <h2>選尊榮，理由是三件事疊在一起</h2>
+      <p><strong>一、</strong>米佛峽灣與螢火蟲洞是南島辨識度最高、也最不順路的組合。之後想單獨補回來，光交通與住宿就遠高於這次的價差。</p>
+      <p><strong>二、</strong>「保證入住隱士飯店本館面山房，不是隱士系列或同級」這句話有實質重量。隱士集團在庫克山村還有汽車旅館與木屋，市面上大量行程寫「集團或同級」，實際住不到那面落地窗。尊榮自願放棄了這個操作空間。</p>
+      <p><strong>三、</strong>四月下旬正是皇后鎮與箭鎮的黃葉高峰，換一個日期就沒有了。5/1（六）離境、5/2（日）清晨落地，5/3（一）勞動節補假，回國後有兩天恢復。</p>
+      <p>代價很清楚：多 NT$30,900、多請 1.5 天假、白天短 3.5 小時、冰河船有季末取消風險。</p>
+
+      <div class="rev">
+        <h4>什麼情況下該倒回百威</h4>
+        <p>假期只擠得出 4–5 天；或米佛峽灣對你不是必去（例如本來就打算日後再來一趟深度自由行）；或這 3 萬會壓縮到旅程中其他花費的餘裕。12.5 萬全包、16 人小團、價格結構透明，是很紮實的入門選擇。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TODO ============ -->
+  <section>
+    <p class="eyebrow">07 — 簽約前</p>
+    <h2>還要跟業務問清楚的事</h2>
+    <p class="lede">可直接勾選追蹤。前四項建議在確認函或行前說明會資料上留下書面。</p>
+
+    <div class="todo">
+      <label><input type="checkbox"><span>把「The Hermitage Hotel 本館・Mountain View 房型」寫進合約或行前說明會資料<em>口頭備註與書面條款在爭議時是兩回事</em></span></label>
+      <label><input type="checkbox"><span>成團人數與人數上限<em>官網同系列標示最多 38 人，若上到 30 人以上，搭車與用餐體驗會明顯不同</em></span></label>
+      <label><input type="checkbox"><span>單人房差金額<em>百威是 27,500，可作為合理性的參考基準</em></span></label>
+      <label><input type="checkbox"><span>4/25 ANZAC Day（2027 年落在週日，補假至 4/26）：確認 Glacier Explorers 冰河船當天正常出團、克倫威爾水果舖 4/26 有營業</span></label>
+      <label><input type="checkbox"><span>冰河船季末的實際成行率，以及取消時是否照 DM 註 4 退費成人 NZ$95</span></label>
+      <label><input type="checkbox"><span>護照效期需涵蓋回國後 6 個月以上（5/2 回台 → 效期最好到 11 月以後）</span></label>
+      <label><input type="checkbox"><span>NZeTA 已含代辦，確認是旅行社送件還是需自行填寫資料表</span></label>
+      <label><input type="checkbox"><span>自行投保旅平險與旅遊不便險<em>紅眼班機＋境內轉機＋季末戶外活動，不便險值得買</em></span></label>
+    </div>
+  </section>
+
+  <footer>
+    <b>資料來源</b>：ETS 尊榮假期《紐西蘭南島 10+1 天》與百威旅遊《紐西蘭南島純淨精華 9+1 日》行程 DM，加上你補充的報價與備註。<br>
+    <b>推估說明</b>：有效遊玩日、每有效日成本、價差拆解中的單項牌價均為推估值，用於判斷量級，不是旅行社實際成本。實際內容以行前說明會資料為準。<br>
+    整理於 2026 年 8 月。
+  </footer>
+
+</div>
+</body>
+</html>
